@@ -56,7 +56,7 @@ class ForgeTrainer:
         loss = loss_fn(batch)
         self._step += 1
         # Learning rate warmup
-        if self._step < self.config.warmup_steps:
+        if self.config.warmup_steps > 0 and self._step < self.config.warmup_steps:
             self._current_lr = self.config.learning_rate * (self._step / self.config.warmup_steps)
         else:
             self._current_lr = self.config.learning_rate
@@ -91,7 +91,7 @@ class ForgeTrainer:
                 self._patience_counter += 1
 
         # Auto-checkpoint
-        if (epoch_num + 1) % self.config.checkpoint_interval == 0:
+        if self.config.checkpoint_interval > 0 and (epoch_num + 1) % self.config.checkpoint_interval == 0:
             self._checkpoints.append(Checkpoint(epoch=epoch_num,
                                                 train_loss=train_loss,
                                                 val_loss=val_loss))
